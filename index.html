@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="La meilleure plateforme de révision STMG — Management & Sciences de Gestion et Numérique">
+  <title>StudySTMG — Révisions Bac Terminale</title>
+  <link rel="stylesheet" href="css/main.css">
+  <!-- Favicon inline SVG -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237c6af5'/><text x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-size='18'>📚</text></svg>">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     OVERLAY MOBILE
+═══════════════════════════════════════════════════════ -->
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     SHELL
+═══════════════════════════════════════════════════════ -->
+<div class="app-shell">
+
+  <!-- ──────────────────── SIDEBAR ──────────────────── -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Navigation principale">
+
+    <!-- Logo -->
+    <div class="sidebar-logo">
+      <div class="logo-mark">
+        <div class="logo-icon">📚</div>
+        <div>
+          <div class="logo-text">StudySTMG</div>
+          <div class="logo-sub">Terminale Bac</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sidebar-nav">
+
+      <div class="nav-section-label">Vue d'ensemble</div>
+      <div class="nav-item" data-nav="home" onclick="Router.navigate('home')" tabindex="0">
+        <span class="nav-icon">🏠</span> Accueil
+      </div>
+      <div class="nav-item" data-nav="progress" onclick="Router.navigate('progress')" tabindex="0">
+        <span class="nav-icon">📈</span> Progression
+      </div>
+
+      <div class="nav-section-label">Matières</div>
+      <div class="nav-item" data-nav="subject-management" onclick="Router.navigate('subject', {id:'management'})" tabindex="0">
+        <span class="nav-icon">🏢</span> Management
+      </div>
+      <div class="nav-item" data-nav="subject-sgn" onclick="Router.navigate('subject', {id:'sgn'})" tabindex="0">
+        <span class="nav-icon">💻</span> Sc. de Gestion
+      </div>
+
+      <div class="nav-section-label">Outils</div>
+      <div class="nav-item" data-nav="revise" onclick="Router.navigate('revise')" tabindex="0">
+        <span class="nav-icon">🎯</span> Révisions
+      </div>
+      <div class="nav-item" data-nav="create" onclick="Router.navigate('create')" tabindex="0">
+        <span class="nav-icon">✏️</span> Mes fiches
+      </div>
+      <div class="nav-item" data-nav="ai" onclick="Router.navigate('ai')" tabindex="0">
+        <span class="nav-icon">🤖</span> Assistant IA
+      </div>
+      <div class="nav-item" data-nav="planning" onclick="Router.navigate('planning')" tabindex="0">
+        <span class="nav-icon">📅</span> Planning Bac
+      </div>
+      <div class="nav-item" data-nav="favorites" onclick="Router.navigate('favorites')" tabindex="0">
+        <span class="nav-icon">⭐</span> Favoris
+      </div>
+    </nav>
+
+    <!-- Countdown bac -->
+    <div class="sidebar-footer">
+      <div class="bac-countdown" id="countdown-widget" onclick="Router.navigate('planning')">
+        <div class="countdown-label">Bac dans</div>
+        <div class="countdown-days" id="countdown-days">—</div>
+        <div class="countdown-sub" id="countdown-sub">Configurer la date →</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ──────────────────── MAIN ──────────────────── -->
+  <div class="main-content">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu" onclick="App.toggleSidebar()">☰</button>
+      <span class="topbar-title" id="topbar-title">Accueil</span>
+
+      <div class="topbar-search">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="search" class="search-input" id="global-search"
+            placeholder="Chercher une notion, un chapitre..." autocomplete="off"
+            aria-label="Recherche globale">
+          <div class="search-results-dropdown" id="search-dropdown"></div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn btn-sm btn-secondary" onclick="Router.navigate('revise')" title="Réviser maintenant">⚡ Réviser</button>
+      </div>
+    </header>
+
+    <!-- ══════════════ VUES ══════════════ -->
+    <main id="views-container">
+
+      <!-- ─── VUE : ACCUEIL ─── -->
+      <div class="view" id="view-home">
+        <div class="page">
+          <!-- Hero -->
+          <div style="margin-bottom: var(--space-8);">
+            <h1 class="page-title" id="home-greeting">Bonsoir, <em>révise bien</em> 👋</h1>
+            <p class="page-subtitle" id="home-subtitle">Voici ton tableau de bord</p>
+          </div>
+
+          <!-- Stats grid -->
+          <div class="stats-grid" id="stats-grid" style="margin-bottom: var(--space-8);"></div>
+
+          <!-- Two columns -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); margin-bottom: var(--space-8);" class="grid-2">
+            <!-- Estimation bac -->
+            <div id="bac-estimate-widget"></div>
+            <!-- Activité récente -->
+            <div>
+              <h2 class="section-title">📅 Activité récente</h2>
+              <div id="recent-activity"></div>
+            </div>
+          </div>
+
+          <!-- Chapitres à revoir -->
+          <div style="margin-bottom: var(--space-8);">
+            <h2 class="section-title">🔥 Chapitres à revoir en priorité</h2>
+            <div id="priority-chapters" class="chapters-grid"></div>
+          </div>
+
+          <!-- Accès rapide matières -->
+          <div>
+            <h2 class="section-title">📚 Matières</h2>
+            <div class="grid-2" id="subjects-quick"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── VUE : MATIÈRE ─── -->
+      <div class="view" id="view-subject">
+        <div class="page">
+          <div id="subject-content"></div>
+        </div>
+      </div>
+
+      <!-- ─── VUE : CHAPITRE ─── -->
+      <div class="view" id="view-chapter">
+        <div class="page">
+          <div id="chapter-content"></div>
+        </div>
+      </div>
+
+      <!-- ─── VUE : RÉVISIONS ─── -->
+      <div class="view" id="view-revise">
+        <div class="page">
+          <h1 class="page-title">Révisions <em>actives</em></h1>
+          <p class="page-subtitle" style="margin-bottom: var(--space-8);">Choisir un mode et un chapitre</p>
+
+          <!-- Mode selector -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-8);">
+            <div class="card card-interactive" onclick="App.startMode('flashcards')" style="text-align: center; padding: var(--space-6);">
+              <div style="font-size: 2.5rem; margin-bottom: var(--space-3);">🃏</div>
+              <div style="font-weight: 700; margin-bottom: var(--space-2);">Flashcards</div>
+              <div class="text-secondary text-sm">Recto / Verso</div>
+            </div>
+            <div class="card card-interactive" onclick="App.startMode('quiz')" style="text-align: center; padding: var(--space-6);">
+              <div style="font-size: 2.5rem; margin-bottom: var(--space-3);">🧠</div>
+              <div style="font-weight: 700; margin-bottom: var(--space-2);">Quiz</div>
+              <div class="text-secondary text-sm">QCM adaptatif</div>
+            </div>
+            <div class="card card-interactive" onclick="App.startMode('truefalse')" style="text-align: center; padding: var(--space-6);">
+              <div style="font-size: 2.5rem; margin-bottom: var(--space-3);">✅</div>
+              <div style="font-weight: 700; margin-bottom: var(--space-2);">Vrai / Faux</div>
+              <div class="text-secondary text-sm">Réponse immédiate</div>
+            </div>
+          </div>
+
+          <!-- Chapter picker -->
+          <div>
+            <h2 class="section-title">Choisir un chapitre</h2>
+            <div id="revise-chapter-list" class="chapters-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── VUE : MODE RÉVISION ACTIF ─── -->
+      <div class="view" id="view-active-revise">
+        <div class="page">
+          <div id="active-revise-content"></div>
+        </div>
+      </div>
+
+      <!-- ─── VUE : MES FICHES ─── -->
+      <div class="view" id="view-create">
+        <div class="page">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-8);">
+            <div>
+              <h1 class="page-title">Mes <em>fiches</em></h1>
+              <p class="page-subtitle">Créer et gérer tes fiches personnalisées</p>
+            </div>
+            <button class="btn btn-primary btn-lg" onclick="App.showCreateCard()">
+              + Nouvelle fiche
+            </button>
+          </div>
+
+          <div id="custom-cards-list"></div>
+        </div>
+      </div>
+
+      <!-- ─── VUE : ASSISTANT IA ─── -->
+      <div class="view" id="view-ai">
+        <div class="page">
+          <div style="margin-bottom: var(--space-6);">
+            <h1 class="page-title">Assistant <em>IA</em> 🤖</h1>
+            <p class="page-subtitle">Pose tes questions, je t'aide à comprendre</p>
+          </div>
+          <div id="ai-panel-container"></div>
+        </div>
+      </div>
+
+      <!-- ─── VUE : PROGRESSION ─── -->
+      <div class="view" id="view-progress">
+        <div class="page">
+          <h1 class="page-title">Ta <em>progression</em></h1>
+          <p class="page-subtitle" style="margin-bottom: var(--space-8);">Analyse de tes performances</p>
+          <div id="progress-content"></div>
+        </div>
+      </div>
+
+      <!-- ─── VUE : PLANNING BAC ─── -->
+      <div class="view" id="view-planning">
+        <div class="page">
+          <h1 class="page-title">Planning <em>J-30</em> 📅</h1>
+          <p class="page-subtitle" style="margin-bottom: var(--space-8);">Ton programme de révisions jusqu'au bac</p>
+          <div id="planning-content"></div>
+        </div>
+      </div>
+
+      <!-- ─── VUE : FAVORIS ─── -->
+      <div class="view" id="view-favorites">
+        <div class="page">
+          <h1 class="page-title">Mes <em>favoris</em> ⭐</h1>
+          <p class="page-subtitle" style="margin-bottom: var(--space-8);">Chapitres et notions sauvegardés</p>
+          <div id="favorites-content"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- Toast container (injecté par UI.js) -->
+<div id="toast-container"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     SCRIPTS
+═══════════════════════════════════════════════════════ -->
+<script src="data/curriculum.js"></script>
+<script src="js/store.js"></script>
+<script src="js/router.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
